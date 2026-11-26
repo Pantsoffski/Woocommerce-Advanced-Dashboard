@@ -4,7 +4,7 @@
  * Plugin URI: https://github.com/Pantsoffski/Woocommerce-Advanced-Dashboard
  * Description: Readable sales, order and product quantity charts on the WordPress dashboard.
  * Author: Piotr Pesta
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author URI: https://profiles.wordpress.org/piotr-pesta/
  * License: GPLv2 or later
  * Text Domain: advanced-dashboard-for-woocommerce
@@ -12,7 +12,7 @@
  * Requires PHP: 8.2.35
  * Requires Plugins: woocommerce
  * WC requires at least: 11.2.2
- * WC tested up to: 11.3.0
+ * WC tested up to: 11.3.1
  *
  * @package AdvancedDashboardForWooCommerce
  */

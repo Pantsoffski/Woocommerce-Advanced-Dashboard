@@ -1,0 +1,14 @@
+# Overlay for the isolated review tests at 127.0.0.1:38987 and 127.0.0.1:38988.
+services:
+  wordpress:
+    image: ${ADWC_REVIEW_WORDPRESS_IMAGE:-wordpress:7.1.4-php8.3-apache}
+    ports: !override
+      - "127.0.0.1:${ADWC_REVIEW_PORT}:80"
+    volumes: &review_volumes !override
+      - wordpress:/var/www/html
+      - ./sandbox.php:/var/www/html/wp-content/mu-plugins/adwc-sandbox.php:ro
+      - ./:/adwc-tests:ro
+      - ../../.dev-tools:/adwc-fixtures:ro
+  cli:
+    image: ${ADWC_REVIEW_CLI_IMAGE:-wordpress:cli-php8.3}
+    volumes: *review_volumes

@@ -1,0 +1,22 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Advanced Dashboard for WooCommerce 1.0.1\n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Have you tried Advanced Dashboard for WooCommerce?"
+msgstr "Czy korzystasz już z Advanced Dashboard for WooCommerce?"
+
+msgid "We'd love to hear about your experience. Your feedback helps us improve the plugin and supports its continued development."
+msgstr "Chętnie poznamy Twoje doświadczenia. Twoja opinia pomaga nam ulepszać wtyczkę i wspiera jej dalszy rozwój."
+
+msgid "Leave a review"
+msgstr "Napisz recenzję"
+
+msgid "Don't show again"
+msgstr "Nie pokazuj ponownie"
+
+msgid "Dismiss review request"
+msgstr "Zamknij prośbę o recenzję"

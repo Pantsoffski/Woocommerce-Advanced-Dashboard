@@ -70,6 +70,8 @@ namespace {
 	function esc_html__( $text, $domain ) { return esc_html( $text ); }
 	function esc_html_e( $text, $domain ) { echo esc_html( $text ); }
 	function esc_attr_e( $text, $domain ) { echo esc_attr( $text ); }
+	function sanitize_text_field( $value ) { return trim( strip_tags( $value ) ); }
+	function wp_unslash( $value ) { return stripslashes( $value ); }
 	function current_user_can( $cap, ...$args ) { return 'edit_shop_order' === $cap ? ! empty( $GLOBALS['caps']['edit_shop_orders'] ) && ! in_array( $args[0], $GLOBALS['denied_orders'], true ) : ! empty( $GLOBALS['caps'][ $cap ] ); }
 	function wp_timezone() { return new DateTimeZone( $GLOBALS['timezone'] ); }
 	function wp_timezone_string() { return $GLOBALS['timezone']; }

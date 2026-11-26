@@ -3,7 +3,9 @@
 	'use strict';
 	const root = document.querySelector('#advanced-dashboard-admin-widget .adwc');
 	if (!root) return;
-	const form = root.querySelector('form');
+	const form = root.querySelector('.adwc-filters');
+	const review = root.querySelector('.adwc-review');
+	if (review) window.addEventListener('pagehide', () => { review.hidden = true; });
 	const range = form.elements.range;
 	const status = root.querySelector('.adwc-status');
 	const report = root.querySelector('.adwc-report');

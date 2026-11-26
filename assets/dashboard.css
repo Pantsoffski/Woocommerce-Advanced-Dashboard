@@ -5,6 +5,37 @@
 	color: #1d2327;
 }
 #advanced-dashboard-admin-widget .adwc [hidden] { display: none !important; }
+#advanced-dashboard-admin-widget .adwc-review {
+	position: relative;
+	margin-bottom: 16px;
+	padding: 12px;
+	padding-inline-end: 44px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #f6f7f7;
+	overflow-wrap: anywhere;
+}
+#advanced-dashboard-admin-widget .adwc-review h3 { margin: 0; padding: 0; font-size: 14px; font-weight: 600; }
+#advanced-dashboard-admin-widget .adwc-review p { margin: 6px 0 10px; }
+#advanced-dashboard-admin-widget .adwc-review-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+#advanced-dashboard-admin-widget .adwc-review-actions .button-link { min-height: 32px; }
+#advanced-dashboard-admin-widget .adwc-review-close {
+	position: absolute;
+	inset-block-start: 4px;
+	inset-inline-end: 4px;
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 3px;
+	background: transparent;
+	color: #50575e;
+	cursor: pointer;
+}
+#advanced-dashboard-admin-widget .adwc-review-close:hover { color: #1d2327; }
+#advanced-dashboard-admin-widget .adwc-review-actions :focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }
 #advanced-dashboard-admin-widget .adwc-filters,
 #advanced-dashboard-admin-widget .adwc-custom { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
 #advanced-dashboard-admin-widget .adwc-filters label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }

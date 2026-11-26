@@ -5,8 +5,8 @@ Tags: woocommerce, dashboard, analytics, sales, orders
 Requires at least: 7.0.8
 Requires PHP: 8.2.35
 Requires Plugins: woocommerce
-Tested up to: 7.1.4
-Stable tag: 1.0.0
+Tested up to: 7.2
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,10 @@ Viewing the charts requires the view_woocommerce_reports capability. Order revie
 4. The same dashboard widget on a narrow mobile screen.
 
 == Changelog ==
+
+= 1.0.1 =
+* Adds an optional, one-time request for a WordPress.org review inside the dashboard widget.
+* Verified compatibility with WordPress 7.2 (RC3) and WooCommerce 11.3.1.
 
 = 1.0.0 =
 * Replaced the legacy reports and external chart scripts with local SVG charts backed by WooCommerce Analytics.

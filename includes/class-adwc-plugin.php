@@ -9,6 +9,9 @@ defined( 'ABSPATH' ) || exit;
 
 /** Registers dashboard presentation and authenticated REST boundaries. */
 final class ADWC_Plugin {
+	/** Dashboard widget ID. */
+	public const WIDGET_ID = 'advanced-dashboard-admin-widget';
+
 	/**
 	 * Main plugin file path.
 	 *
@@ -25,6 +28,7 @@ final class ADWC_Plugin {
 	public static function init( $file ) {
 		self::$file = $file;
 		add_action( 'wp_dashboard_setup', array( __CLASS__, 'register_widget' ) );
+		add_action( 'load-index.php', array( __CLASS__, 'dismiss_review_prompt' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'dependency_notice' ) );
 		add_action( 'rest_api_init', array( __CLASS__, 'register_routes' ) );
@@ -57,7 +61,7 @@ final class ADWC_Plugin {
 		if ( ! self::available() || ! self::can_view() || is_network_admin() ) {
 			return;
 		}
-		wp_add_dashboard_widget( 'advanced-dashboard-admin-widget', __( 'Advanced Dashboard for WooCommerce', 'advanced-dashboard-for-woocommerce' ), array( __CLASS__, 'render' ) );
+		wp_add_dashboard_widget( self::WIDGET_ID, __( 'Advanced Dashboard for WooCommerce', 'advanced-dashboard-for-woocommerce' ), array( __CLASS__, 'render' ) );
 	}
 
 	/**
@@ -96,7 +100,31 @@ final class ADWC_Plugin {
 		if ( ! self::available() || ! self::can_view() ) {
 			return;
 		}
+		require_once __DIR__ . '/class-adwc-review-prompt.php';
+		$adwc_show_review_prompt = ADWC_Review_Prompt::record_visit();
 		require dirname( self::$file ) . '/templates/dashboard.php';
+	}
+
+	/**
+	 * Return to the dashboard when the user closes the one-time review prompt.
+	 *
+	 * @return void
+	 */
+	public static function dismiss_review_prompt() {
+		if ( ! is_blog_admin() || ! isset( $_POST['adwc_dismiss_review'] ) ) {
+			return;
+		}
+		if ( ! self::available() || ! self::can_view() ) {
+			wp_die( esc_html__( 'You do not have permission to view store reports.', 'advanced-dashboard-for-woocommerce' ), '', array( 'response' => 403 ) );
+		}
+		require_once __DIR__ . '/class-adwc-review-prompt.php';
+		$nonce = is_string( $_POST['adwc_dismiss_review'] ) ? sanitize_text_field( wp_unslash( $_POST['adwc_dismiss_review'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, ADWC_Review_Prompt::nonce_action() ) ) {
+			wp_nonce_ays( ADWC_Review_Prompt::nonce_action() );
+		}
+		// The visit already persisted the display. Closing only returns to the widget.
+		wp_safe_redirect( admin_url( 'index.php#' . self::WIDGET_ID ), 303 );
+		exit;
 	}
 
 	/**

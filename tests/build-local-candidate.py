@@ -8,7 +8,7 @@ import zipfile
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
-parser.add_argument('--version', default='1.0.0', choices=['0.2.5', '1.0.0'])
+parser.add_argument('--version', default='1.0.1', choices=['0.2.5', '1.0.0', '1.0.1'])
 parser.add_argument('--rc', type=int, choices=[1, 2], help='Build a numbered candidate in its own directory')
 options = parser.parse_args()
 version = options.version
@@ -24,6 +24,8 @@ expected = {'pp-woocommerce-advanced-dashboard.php', 'index.php', 'readme.txt',
             'assets/dashboard.js', 'assets/dashboard.css', 'templates/dashboard.php',
             'includes/class-adwc-plugin.php', 'includes/class-adwc-analytics.php',
             'includes/class-adwc-date-range.php', 'includes/class-adwc-operations.php'}
+if version == '1.0.1':
+    expected.add('includes/class-adwc-review-prompt.php')
 files = []
 for path in root.rglob('*'):
     relative = path.relative_to(root).as_posix()

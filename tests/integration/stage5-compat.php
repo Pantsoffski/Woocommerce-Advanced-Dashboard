@@ -6,7 +6,7 @@ $features = \Automattic\WooCommerce\Utilities\FeaturesUtil::get_compatible_featu
 if ( ! in_array( 'custom_order_tables', $features['compatible'], true ) || ! did_action( 'before_woocommerce_init' ) || is_admin() ) { throw new RuntimeException( 'HPOS declaration absent outside wp-admin.' ); }
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 $headers = get_plugin_data( WP_PLUGIN_DIR . '/' . $plugin, false, false );
-foreach ( array( 'Version' => '1.0.0', 'RequiresWP' => '7.0.8', 'RequiresPHP' => '8.2.35', 'RequiresPlugins' => 'woocommerce', 'TextDomain' => 'advanced-dashboard-for-woocommerce' ) as $key => $value ) {
+foreach ( array( 'Version' => $args[0] ?? '1.0.0', 'RequiresWP' => '7.0.8', 'RequiresPHP' => '8.2.35', 'RequiresPlugins' => 'woocommerce', 'TextDomain' => 'advanced-dashboard-for-woocommerce' ) as $key => $value ) {
 	if ( $headers[ $key ] !== $value ) { throw new RuntimeException( 'Header mismatch: ' . $key ); }
 }
 WP_Plugin_Dependencies::initialize();

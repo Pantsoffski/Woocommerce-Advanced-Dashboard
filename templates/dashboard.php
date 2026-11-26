@@ -9,6 +9,18 @@ defined( 'ABSPATH' ) || exit;
 $adwc_today = current_datetime()->format( 'Y-m-d' );
 ?>
 <div class="adwc" data-endpoint="<?php echo esc_url( rest_url( 'advanced-dashboard-for-woocommerce/v1/summary' ) ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>" data-locale="<?php echo esc_attr( str_replace( '_', '-', get_user_locale() ) ); ?>">
+	<?php if ( $adwc_show_review_prompt ) : ?>
+		<section class="adwc-review" aria-labelledby="adwc-review-heading">
+			<h3 id="adwc-review-heading"><?php esc_html_e( 'Have you tried Advanced Dashboard for WooCommerce?', 'advanced-dashboard-for-woocommerce' ); ?></h3>
+			<p><?php esc_html_e( "We'd love to hear about your experience. Your feedback helps us improve the plugin and supports its continued development.", 'advanced-dashboard-for-woocommerce' ); ?></p>
+			<form class="adwc-review-actions" method="post" action="<?php echo esc_url( admin_url( 'index.php' ) ); ?>">
+				<?php wp_nonce_field( ADWC_Review_Prompt::nonce_action(), 'adwc_dismiss_review', false ); ?>
+				<a class="button" href="https://wordpress.org/support/plugin/advanced-dashboard-for-woocommerce/reviews/#new-post" rel="noreferrer"><?php esc_html_e( 'Leave a review', 'advanced-dashboard-for-woocommerce' ); ?></a>
+				<button class="button-link" type="submit"><?php esc_html_e( "Don't show again", 'advanced-dashboard-for-woocommerce' ); ?></button>
+				<button class="adwc-review-close" type="submit" aria-label="<?php esc_attr_e( 'Dismiss review request', 'advanced-dashboard-for-woocommerce' ); ?>"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>
+			</form>
+		</section>
+	<?php endif; ?>
 	<form class="adwc-filters">
 		<label for="adwc-range"><?php esc_html_e( 'Date range', 'advanced-dashboard-for-woocommerce' ); ?>
 			<select id="adwc-range" name="range">
